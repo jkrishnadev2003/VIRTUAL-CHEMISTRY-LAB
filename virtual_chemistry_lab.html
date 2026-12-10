@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183f35">
+<title>Virtual Chemistry Lab | Non-metals</title>
+<style>
+:root{--ink:#20372f;--green:#245747;--cream:#fbf5e8;--paper:#fffdf7;--gold:#d79b42;--muted:#68756d;--line:#e7dcc7;--rose:#f4e4d9}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#173d34,#326b54);color:#fff;padding:28px 18px 24px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}header .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:#f0d7a8}h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.3rem);line-height:1.08;margin:.35rem 0}header p{max-width:680px;color:#e6eee8;margin:.65rem 0 0}
+.notice{margin:18px auto 0;background:#fff4df;border:1px solid #ecd5a9;border-radius:14px;padding:12px 14px;color:#5b4727;font-size:.92rem}
+main{padding:22px 0 50px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h2{font:700 1.55rem Georgia,serif;margin:0 0 10px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.module{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 3px 12px #4b3a1a0b;transition:.18s}
+.module:hover,.module.active{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 7px 18px #4b3a1a13}
+.module .num{font-size:.75rem;color:#9a6b27;letter-spacing:.1em;font-weight:700}.module strong{display:block;font:700 1.18rem Georgia,serif;margin:5px 0}.module small{color:var(--muted)}
+.lab{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:0 5px 22px #4b3a1a0b}
+.labhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.pill{display:inline-block;background:#e7efe7;color:#245747;border-radius:99px;padding:4px 10px;font-size:.78rem;font-weight:700}
+.labgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+@media(max-width:720px){.labgrid{grid-template-columns:1fr}}
+.panel{background:#faf6ed;border:1px solid var(--line);border-radius:14px;padding:15px}
+.panel h3{font:700 1.08rem Georgia,serif;margin:0 0 10px}
+.visual{min-height:185px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#fff 0,#f1eadb 75%);display:grid;place-items:center;padding:15px;text-align:center;margin-bottom:12px}
+.molecule{font:700 clamp(2rem,8vw,3.2rem) Georgia,serif;color:var(--green);letter-spacing:.05em}
+.atomrow{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.atom{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:inset -6px -7px 0 #0002,0 3px 8px #0002}
+.c1{background:#31383d}.c2{background:#c34f48}.c3{background:#d4a13d}.c4{background:#547da5}.c5{background:#62966e}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button,select{font:inherit}button.action{border:0;border-radius:10px;padding:9px 13px;background:var(--green);color:white;cursor:pointer;font-weight:650}button.secondary{background:#eee5d5;color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #d79b42;outline-offset:2px}
+select{border:1px solid var(--line);border-radius:10px;background:white;padding:9px;max-width:100%}
+.result{background:#eaf1e9;border-left:4px solid #5c8b68;padding:10px 12px;border-radius:8px;margin-top:10px;min-height:48px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:#f2eadb}
+.quiz{margin-top:14px}.quiz label{display:block;margin:7px 0}.quiz input{margin-right:7px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 28px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Explore • Observe • Understand</div><h1>Virtual Chemistry Lab</h1><p>Interactive, classroom-friendly simulations for the chapter <em>Non-metals</em>. Explore molecular models, record observations and check your understanding.</p></div></header>
+<div class="wrap"><div class="notice"><strong>Learning safety:</strong> These are conceptual digital simulations only. No real chemicals, flames, gas preparation or physical experiments are involved.</div></div>
+<main class="wrap">
+<div class="topline"><div><h2>Choose a virtual lab</h2><div class="muted">Select a topic to begin your exploration.</div></div><span class="pill" id="progress">0 / 8 explored</span></div>
+<section class="grid" id="modules" aria-label="Virtual lab modules"></section>
+<section class="lab" id="lab" aria-live="polite">
+<div class="labhead"><div><span class="pill" id="tag">LAB 01</span><h2 id="labTitle" style="margin:8px 0 2px">Meet Non-metals</h2><div class="muted" id="labIntro"></div></div><button class="action secondary" id="reset">Reset lab</button></div>
+<div class="labgrid">
+<div class="panel"><h3>Simulation bench</h3><div class="visual" id="visual"></div><div id="controls" class="controls"></div><div class="result" id="result">Choose an action to begin.</div></div>
+<div class="panel"><h3>Observation notes</h3><p id="prompt" class="muted"></p><table><thead><tr><th>What to observe</th><th>Record</th></tr></thead><tbody id="observations"><tr><td>Initial observation</td><td>Not recorded</td></tr></tbody></table><div class="quiz"><h3>Quick check</h3><div id="question"></div><div id="answers"></div><button class="action" id="check">Check answer</button><div class="result" id="feedback">Choose an answer and check it.</div></div></div>
+</div>
+</section>
+</main>
+<footer>Virtual Chemistry Lab • For learning and conceptual understanding</footer>
+<script>
+const labs=[
+{title:"Meet Non-metals",short:"Properties identification",intro:"Explore common physical properties of non-metals through a digital sample display.",prompt:"Compare the sample cards. Which general properties are commonly associated with many non-metals? Remember that there are exceptions.",visual:()=>`<div><div class="atomrow"><div class="atom c1">C</div><div class="atom c4">S</div><div class="atom c3">P</div><div class="atom c5">O</div></div><p class="muted">Digital sample collection</p></div>`,controls:[["Show properties","Many non-metals are poor conductors of heat and electricity, and solid non-metals are often brittle. These are general trends, not rules without exceptions."],["Compare with metals","Metals are generally lustrous, malleable and good conductors. Graphite is an important exception among non-metals because it conducts electricity."]],obs:["Appearance","Conductivity","Mechanical nature"],q:"Which non-metal is a well-known exception because it conducts electricity?",a:["Sulphur","Graphite","Oxygen"],correct:1,explain:"Graphite, a form of carbon, can conduct electricity."},
+{title:"Hydrogen",short:"Molecular model",intro:"Study the simplest molecular model of hydrogen and its place in the periodic table.",prompt:"Use the model to identify the atoms present in a hydrogen molecule.",visual:()=>`<div><div class="atomrow"><div class="atom c4">H</div><div class="atom c4">H</div></div><div class="molecule">H₂</div><p class="muted">Two hydrogen atoms form one diatomic molecule.</p></div>`,controls:[["Show molecule","A hydrogen molecule contains two hydrogen atoms joined by a covalent bond."],["Show key idea","Hydrogen is a non-metal and commonly exists as diatomic molecules (H₂)."]],obs:["Atoms in one molecule","Molecular formula","Bond type"],q:"How many hydrogen atoms are present in one H₂ molecule?",a:["1","2","3"],correct:1,explain:"The subscript 2 indicates two hydrogen atoms in one molecule."},
+{title:"Carbon",short:"Diamond and graphite",intro:"Compare two allotropes of carbon using simple structural models.",prompt:"Switch between the two models and compare how the carbon atoms are arranged.",visual:()=>`<div><div class="molecule">C — C — C</div><p class="muted">Choose a structure below</p></div>`,controls:[["Diamond model","Diamond has a strong three-dimensional network in which each carbon atom is covalently bonded to four other carbon atoms."],["Graphite model","Graphite consists of layers of carbon atoms. Each carbon atom is bonded to three others within a layer; the layers can slide over one another."]],obs:["Structure selected","Arrangement","One property"],q:"Which form of carbon has a layered structure?",a:["Diamond","Graphite","Both have identical structures"],correct:1,explain:"Graphite has layers of carbon atoms."},
+{title:"Carbon Compounds",short:"Carbon dioxide model",intro:"Explore a simple model of carbon dioxide and the atoms in its formula.",prompt:"Read the molecular model and count the atoms represented by the formula CO₂.",visual:()=>`<div class="atomrow"><div class="atom c2">O</div><div class="atom c1">C</div><div class="atom c2">O</div></div><div class="molecule">CO₂</div>`,controls:[["Count atoms","CO₂ contains one carbon atom and two oxygen atoms: three atoms in total."],["Show formula meaning","The absence of a subscript after C means one carbon atom. The subscript 2 after O means two oxygen atoms."]],obs:["Carbon atoms","Oxygen atoms","Total atoms"],q:"How many atoms are there in one molecule of CO₂?",a:["2","3","4"],correct:1,explain:"One carbon + two oxygen atoms = three atoms."},
+{title:"Nitrogen",short:"Nitrogen molecule",intro:"Explore the diatomic molecular model of nitrogen.",prompt:"Observe the two-atom model and identify the molecular formula.",visual:()=>`<div class="atomrow"><div class="atom c4">N</div><div class="atom c4">N</div></div><div class="molecule">N₂</div>`,controls:[["Show structure","Nitrogen commonly exists as N₂. The two nitrogen atoms are joined by a strong triple covalent bond."],["Show atmosphere fact","Nitrogen makes up about 78% of Earth's dry atmosphere."]],obs:["Atoms per molecule","Formula","Bond"],q:"What is the molecular formula of nitrogen gas?",a:["N","N₂","N₃"],correct:1,explain:"Nitrogen gas is commonly represented as N₂."},
+{title:"Oxygen",short:"Oxygen molecule",intro:"Explore the molecular model of oxygen and its role in respiration and combustion.",prompt:"Study the oxygen molecule model and count the atoms.",visual:()=>`<div class="atomrow"><div class="atom c2">O</div><div class="atom c2">O</div></div><div class="molecule">O₂</div>`,controls:[["Show molecule","An oxygen molecule contains two oxygen atoms joined by a double covalent bond."],["Show role","Oxygen is essential for aerobic respiration and supports combustion. This is a conceptual explanation, not an experiment."]],obs:["Atoms per molecule","Formula","One role"],q:"How many oxygen atoms are in O₂?",a:["1","2","4"],correct:1,explain:"The subscript 2 represents two oxygen atoms."},
+{title:"Ozone",short:"Ozone molecule and layer",intro:"Explore the difference between an oxygen molecule and an ozone molecule.",prompt:"Compare the formulas O₂ and O₃. How many oxygen atoms are present in an ozone molecule?",visual:()=>`<div class="atomrow"><div class="atom c2">O</div><div class="atom c2">O</div><div class="atom c2">O</div></div><div class="molecule">O₃</div>`,controls:[["Show molecule","Ozone is a form of oxygen made up of three oxygen atoms in each molecule."],["Show atmosphere role","The ozone layer in the stratosphere absorbs much of the Sun's harmful ultraviolet radiation."]],obs:["Formula","Atoms per molecule","Atmospheric role"],q:"What is the formula of ozone?",a:["O","O₂","O₃"],correct:2,explain:"Ozone has three oxygen atoms per molecule: O₃."},
+{title:"Chlorine",short:"Molecule and uses",intro:"Study the molecular formula of chlorine and selected uses in everyday life.",prompt:"Observe the molecular model. The simulation describes properties and uses only; it does not model handling chlorine gas.",visual:()=>`<div class="atomrow"><div class="atom c5">Cl</div><div class="atom c5">Cl</div></div><div class="molecule">Cl₂</div>`,controls:[["Show molecule","A chlorine molecule consists of two chlorine atoms and is represented as Cl₂."],["Show uses","Chlorine compounds are used in water disinfection and bleaching. Chlorine gas itself is hazardous and must only be studied through safe learning materials."]],obs:["Formula","Atoms per molecule","One use"],q:"What is the formula of a chlorine molecule?",a:["Cl","Cl₂","Cl₃"],correct:1,explain:"A chlorine molecule contains two chlorine atoms: Cl₂."}
+];
+let current=0,visited=new Set(),selected=null;
+const $=id=>document.getElementById(id);
+function renderModules(){ $("modules").innerHTML=labs.map((l,i)=>`<button class="module ${i===current?'active':''}" data-i="${i}"><span class="num">VIRTUAL LAB 0${i+1}</span><strong>${l.title}</strong><small>${l.short}</small></button>`).join("");document.querySelectorAll(".module").forEach(b=>b.addEventListener("click",()=>loadLab(+b.dataset.i)));}
+function loadLab(i){current=i;selected=null;const l=labs[i];$("tag").textContent=`LAB 0${i+1}`;$("labTitle").textContent=l.title;$("labIntro").textContent=l.intro;$("prompt").textContent=l.prompt;$("visual").innerHTML=l.visual();$("controls").innerHTML=l.controls.map((c,j)=>`<button class="action ${j?'secondary':''}" data-j="${j}">${c[0]}</button>`).join("");document.querySelectorAll("#controls button").forEach(b=>b.addEventListener("click",()=>{const c=l.controls[+b.dataset.j];$("result").textContent=c[1];visited.add(current);updateProgress();}));$("observations").innerHTML=l.obs.map(x=>`<tr><td>${x}</td><td>Observe and record</td></tr>`).join("");$("question").textContent=l.q;$("answers").innerHTML=l.a.map((a,j)=>`<label><input type="radio" name="answer" value="${j}">${a}</label>`).join("");$("feedback").textContent="Choose an answer and check it.";$("result").textContent="Choose a simulation action to begin.";$("check").onclick=()=>{const v=document.querySelector('input[name="answer"]:checked');if(!v){$("feedback").textContent="Please select an answer first.";return;}if(+v.value===l.correct){$("feedback").textContent="Correct! "+l.explain;visited.add(current);updateProgress();}else{$("feedback").textContent="Not quite. Review the model and try again."}};renderModules();}
+function updateProgress(){$("progress").textContent=`${visited.size} / 8 explored`;}
+$("reset").addEventListener("click",()=>loadLab(current));
+loadLab(0);
+</script>
+</body></html>
