@@ -73,4 +73,88 @@ function updateProgress(){$("progress").textContent=`${visited.size} / 8 explore
 $("reset").addEventListener("click",()=>loadLab(current));
 loadLab(0);
 </script>
+<section id="oxygen-virtual-lab" style="padding:25px;background:#f1f5e9;border-radius:18px;margin:25px 0;color:#243b2b;font-family:Arial,sans-serif;">
+  <h2>🧪 Virtual Experiment: Preparation of Oxygen</h2>
+  <p>Explore how oxygen is formed from potassium permanganate through a virtual laboratory simulation.</p>
+
+  <div style="background:white;padding:18px;border-radius:14px;margin:15px 0;">
+    <h3>1. Select the virtual materials</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button onclick="oxygenSelect('KMnO₄')" class="oxy-btn">KMnO₄</button>
+      <button onclick="oxygenSelect('Laboratory apparatus')" class="oxy-btn">Laboratory apparatus</button>
+      <button onclick="oxygenSelect('Gas collection setup')" class="oxy-btn">Gas collection setup</button>
+    </div>
+    <p id="oxygen-selected">Selected materials will appear here.</p>
+  </div>
+
+  <div style="background:white;padding:18px;border-radius:14px;margin:15px 0;text-align:center;">
+    <h3>2. Simulation Bench</h3>
+    <div style="font-size:55px;">🧪 → 🫧 → 🫙</div>
+    <p id="oxygen-status">The virtual experiment is ready.</p>
+    <button onclick="runOxygenSimulation()" class="oxy-btn">▶ Run Simulation</button>
+    <button onclick="resetOxygenSimulation()" class="oxy-btn">↻ Reset</button>
+  </div>
+
+  <div id="oxygen-result" style="display:none;background:#e0f0df;padding:18px;border-radius:14px;margin:15px 0;">
+    <h3>3. Observation</h3>
+    <p>In this simulation, oxygen gas is represented by bubbles and is collected in the virtual gas jar.</p>
+    <h3>Chemical Equation</h3>
+    <p style="font-size:20px;font-weight:bold;">2KMnO₄ → K₂MnO₄ + MnO₂ + O₂</p>
+    <p><b>Key idea:</b> Potassium permanganate decomposes on heating and releases oxygen gas.</p>
+  </div>
+
+  <div style="background:white;padding:18px;border-radius:14px;margin:15px 0;">
+    <h3>4. Quick Check</h3>
+    <p>Which gas is released in this reaction?</p>
+    <button class="oxy-btn" onclick="oxygenAnswer('Hydrogen')">Hydrogen</button>
+    <button class="oxy-btn" onclick="oxygenAnswer('Oxygen')">Oxygen</button>
+    <button class="oxy-btn" onclick="oxygenAnswer('Nitrogen')">Nitrogen</button>
+    <p id="oxygen-answer"></p>
+  </div>
+</section>
+
+<style>
+.oxy-btn {
+  background:#315b43;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  cursor:pointer;
+  margin:4px;
+}
+.oxy-btn:active { opacity:.75; }
+</style>
+
+<script>
+let oxygenMaterials = [];
+
+function oxygenSelect(item) {
+  if (!oxygenMaterials.includes(item)) oxygenMaterials.push(item);
+  document.getElementById("oxygen-selected").textContent =
+    "Selected: " + oxygenMaterials.join(", ");
+}
+
+function runOxygenSimulation() {
+  document.getElementById("oxygen-status").textContent =
+    "🫧 Simulation running... Oxygen gas is being formed!";
+  document.getElementById("oxygen-result").style.display = "block";
+}
+
+function resetOxygenSimulation() {
+  oxygenMaterials = [];
+  document.getElementById("oxygen-selected").textContent =
+    "Selected materials will appear here.";
+  document.getElementById("oxygen-status").textContent =
+    "The virtual experiment is ready.";
+  document.getElementById("oxygen-result").style.display = "none";
+  document.getElementById("oxygen-answer").textContent = "";
+}
+
+function oxygenAnswer(answer) {
+  document.getElementById("oxygen-answer").textContent =
+    answer === "Oxygen" ? "Correct! Oxygen is released. ✓" :
+    "Try again! Review the chemical equation.";
+}
+</script>
 </body></html>
