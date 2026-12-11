@@ -1,357 +1,347 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virtual Chemistry Laboratory</title>
-
+<title>Chemistry Explorer - Class 9 Non-metals</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Georgia,serif;
- background:#f5edda;
- color:#49351f;
-}
-header{
- text-align:center;
- padding:30px 15px;
- background:#e5d2ad;
- border-bottom:4px double #987344;
-}
-header h1{margin:0;font-size:27px}
-header p{margin:10px 0 0}
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:10px;
- padding:18px;
- background:#efe2c8;
-}
-nav button,.action{
- border:1px solid #987344;
- background:#795b38;
- color:white;
- padding:12px 20px;
- border-radius:8px;
- cursor:pointer;
- font-size:16px;
-}
-nav button.active,nav button:hover,.action:hover{
- background:#b1844e;
-}
-main{
- max-width:950px;
- margin:25px auto;
- padding:15px;
-}
-.panel{
- background:#fffaf0;
- border:1px solid #d4bd94;
- border-radius:14px;
- padding:22px;
- margin-bottom:20px;
- box-shadow:0 3px 10px #76552a18;
-}
-h2{color:#79542e}
-h3{color:#987044}
-.lab{
- background:#f1e6d0;
- border:1px dashed #aa8c60;
- border-radius:12px;
- padding:15px;
- text-align:center;
-}
-svg{max-width:100%;height:auto}
-.bubble{
- fill:#65a9d0;
- animation:rise 2.5s linear infinite;
-}
-.b2{animation-delay:.7s}
-.b3{animation-delay:1.4s}
-@keyframes rise{
- 0%{transform:translateY(0);opacity:0}
- 20%{opacity:1}
- 100%{transform:translateY(-100px);opacity:0}
-}
-.flame{
- transform-origin:center bottom;
- animation:flicker .35s infinite alternate;
-}
-@keyframes flicker{
- from{transform:scaleY(.85)}
- to{transform:scaleY(1.1)}
-}
-.particle{
- animation:float 2s ease-in-out infinite alternate;
-}
-@keyframes float{
- to{transform:translateY(-12px)}
-}
-.equation{
- text-align:center;
- font-size:21px;
- background:#eee0c3;
- padding:15px;
- border-radius:8px;
- font-weight:bold;
-}
-.info{
- background:#f4ead6;
- padding:14px;
- border-left:4px solid #a47b48;
- margin:12px 0;
-}
-.quiz-question{margin:15px 0}
-.quiz-question button{
- display:block;
- width:100%;
- text-align:left;
- padding:10px;
- margin:7px 0;
- border:1px solid #c5aa7e;
- border-radius:7px;
- background:#fffaf0;
- color:#49351f;
- cursor:pointer;
-}
-.quiz-question button:hover{background:#ead9b9}
-#feedback{font-weight:bold;margin-top:12px}
-footer{
- text-align:center;
- padding:20px;
- background:#e5d2ad;
-}
+body{margin:0;background:#f6f1e5;color:#29423b;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#174b43;color:white;text-align:center;padding:30px 15px}
+header h1{font-family:Georgia,serif;font-size:30px;margin:0}
+header p{margin:6px}
+main{max-width:1050px;margin:auto;padding:22px 15px}
+h2,h3{font-family:Georgia,serif;color:#24645a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#fffdf6;border:1px solid #dfd5bd;border-radius:13px;padding:16px;text-align:center;cursor:pointer;box-shadow:0 3px 8px #0000000d}
+.card:hover,.card.selected{background:#dceee4;border-color:#408477}
+.card strong{display:block;font-size:17px}
+.symbol{font-size:28px;color:#b17b39;font-weight:bold}
+.panel{background:#fffdf7;border:1px solid #dfd5bd;border-radius:14px;padding:22px;margin-top:22px}
 .hidden{display:none}
+.eq{background:#e6f1e9;border-left:4px solid #287567;padding:13px;margin:13px 0;font-weight:bold;overflow-wrap:anywhere}
+.note{background:#fff0d5;padding:13px;border-radius:9px;margin:13px 0}
+.visual{background:#edf2e9;border:1px dashed #93aa96;border-radius:12px;text-align:center;padding:18px;margin:15px 0}
+.visual svg{max-width:100%;height:auto}
+button{cursor:pointer}
+.action{background:#24665b;color:white;border:0;padding:11px 18px;border-radius:8px;margin:5px}
+.action:hover{background:#398879}
+.bubble{animation:rise 2s infinite ease-out}
+.b2{animation-delay:.7s}
+.b3{animation-delay:1.3s}
+@keyframes rise{0%{transform:translateY(15px);opacity:0}30%{opacity:1}100%{transform:translateY(-65px);opacity:0}}
+.atom{animation:float 2s infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+.quiz button{display:block;width:100%;padding:11px;margin:7px 0;text-align:left;border:1px solid #c8d6c9;background:white;border-radius:8px}
+footer{text-align:center;background:#174b43;color:white;padding:22px;margin-top:30px}
+@media(max-width:500px){header h1{font-size:24px}.panel{padding:15px}}
 </style>
 </head>
 
 <body>
-
 <header>
-<h1>⚗️ Virtual Chemistry Laboratory</h1>
-<p>Explore the World of Non-metals</p>
-<p>Interactive Digital Learning Experience</p>
+<h1>⚗ Chemistry Explorer</h1>
+<p>Standard IX | Unit 7 – Non-metals</p>
+<p>Interactive Virtual Chemistry Laboratory</p>
 </header>
 
-<nav>
-<button class="active" onclick="showElement('oxygen',this)">Oxygen</button>
-<button onclick="showElement('hydrogen',this)">Hydrogen</button>
-<button onclick="showElement('chlorine',this)">Chlorine</button>
-</nav>
-
 <main>
-<div id="content"></div>
+<h2>Explore the Non-metals</h2>
+<p>Select a topic to explore its learning content and relevant virtual preparation.</p>
+
+<div class="grid" id="menu"></div>
+
+<div id="content" class="panel">
+<h2>Welcome to Chemistry Explorer!</h2>
+<p>Select a topic above to begin exploring.</p>
+<p>No preparation experiment is displayed until you select the relevant topic.</p>
+</div>
 </main>
 
 <footer>
-<p>Virtual Chemistry Laboratory | Learning Through Exploration</p>
-<p>Digital educational model only. Not a substitute for supervised laboratory practice.</p>
+Chemistry Explorer | Kerala SCERT Standard IX
+<p>Digital learning models only. Practical experiments require qualified teacher supervision.</p>
 </footer>
 
 <script>
-const elements={
+const topics=[
 
-oxygen:{
-name:"Oxygen",
-symbol:"O₂",
-intro:"Oxygen is an important non-metal gas present in the atmosphere. It is essential for respiration and supports combustion.",
-properties:[
-"Colourless and odourless gas.",
-"Supports combustion.",
-"Essential for respiration.",
-"Slightly soluble in water."
-],
-preparation:"In this digital model, oxygen is represented as a gas produced by the thermal decomposition of potassium permanganate. Observe the virtual apparatus and the movement of gas bubbles.",
-equation:"2 KMnO₄ → K₂MnO₄ + MnO₂ + O₂",
-observation:"The digital model represents the formation of oxygen gas and its collection in a gas jar.",
-conclusion:"Oxygen can be obtained by the thermal decomposition of potassium permanganate.",
-visual:"oxygen",
-questions:[
-["Which compound is represented in the oxygen preparation model?",["Potassium permanganate","Sodium chloride","Calcium carbonate"],0],
-["Which gas is represented as the product?",["Hydrogen","Oxygen","Nitrogen"],1],
-["Oxygen supports which process?",["Combustion","Rust prevention","Freezing"],0]
-]
-},
-
-hydrogen:{
-name:"Hydrogen",
-symbol:"H₂",
-intro:"Hydrogen is the lightest chemical element. It is a colourless and odourless gas and is widely studied in chemistry.",
-properties:[
-"Colourless and odourless gas.",
-"Lightest chemical element.",
-"Highly combustible.",
-"Forms water when it reacts with oxygen."
-],
-preparation:"This conceptual virtual model introduces the formation and properties of hydrogen gas. It does not demonstrate a real gas-generation procedure or provide practical experimental instructions.",
-equation:"2 H₂ + O₂ → 2 H₂O",
-observation:"The digital particle model represents hydrogen molecules and their combination with oxygen to form water.",
-conclusion:"Hydrogen is a combustible non-metal gas that combines with oxygen to form water.",
+{
+id:"hydrogen",symbol:"H₂",name:"Hydrogen",
+intro:"Hydrogen is the most abundant element in the universe. It is present in the Sun and stars. Henry Cavendish discovered hydrogen in 1766.",
+properties:["Colourless and odourless gas.","Insoluble in water.","Less dense than air.","Exists as diatomic molecules."],
+prep:"Laboratory Preparation of Hydrogen",
+prepText:"The textbook describes the formation of hydrogen from zinc and dilute hydrochloric acid. The equation is represented here as a conceptual learning model only.",
+equations:["Zn + 2HCl → ZnCl₂ + H₂↑","2H₂ + O₂ → 2H₂O + Heat","H₂ + Cl₂ → 2HCl"],
 visual:"hydrogen",
-questions:[
-["What is the chemical formula of hydrogen gas?",["H","H₂","H₂O"],1],
-["Which is the lightest element?",["Oxygen","Chlorine","Hydrogen"],2],
-["What is formed when hydrogen reacts with oxygen?",["Water","Salt","Carbon dioxide"],0]
-]
+observation:"The conceptual model represents the formation of hydrogen gas.",
+conclusion:"Hydrogen is a combustible non-metal gas.",
+uses:["Industrial preparation of ammonia and methanol.","Used as a fuel.","Preparation of saturated oils.","Used as a reducing agent."],
+questions:[["What is the formula of hydrogen gas?",["H","H₂","H₂O"],1]]
 },
 
-chlorine:{
-name:"Chlorine",
-symbol:"Cl₂",
-intro:"Chlorine is a non-metal belonging to the halogen family. It is an important element used in several industrial and water-treatment applications.",
-properties:[
-"Greenish-yellow gas.",
-"Has a characteristic pungent smell.",
-"Belongs to the halogen family.",
-"Can be harmful and toxic."
-],
-preparation:"This virtual section presents the concept of chlorine preparation and its chemical identity through a digital model only. Chlorine is toxic, so no practical preparation or handling procedure is demonstrated.",
-equation:"Cl₂ — Chlorine molecule",
-observation:"The digital model introduces chlorine as a diatomic molecule consisting of two chlorine atoms.",
-conclusion:"Chlorine is a reactive non-metal belonging to the halogen family.",
+{
+id:"carbon",symbol:"C",name:"Carbon",
+intro:"Carbon occurs in nature in elemental and combined states. It exhibits allotropy.",
+properties:["Carbon has crystalline and amorphous allotropes.","Diamond is extremely hard.","Graphite conducts electricity.","Graphene is a single layer of graphite."],
+extra:"Crystalline allotropes: Diamond, graphite, fullerene and graphene. Amorphous allotropes: Charcoal, coke, lampblack and coal.",
+observation:"Different allotropes of carbon have different physical properties.",
+conclusion:"Carbon exhibits allotropy.",
+visual:"carbon",
+questions:[["Which carbon allotrope conducts electricity?",["Diamond","Graphite","Charcoal"],1]]
+},
+
+{
+id:"co2",symbol:"CO₂",name:"Carbon dioxide",
+intro:"Carbon dioxide is an important compound of carbon. It is produced during the complete combustion of carbon.",
+prep:"Laboratory Preparation of Carbon Dioxide",
+prepText:"The textbook describes carbon dioxide formation from calcium carbonate and dilute hydrochloric acid. The model represents the gas formation and its identification using limewater as a textbook concept, not a practical instruction.",
+equations:["CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑"],
+properties:["Colourless gas.","Denser than air.","Turns limewater milky.","Does not support ordinary combustion."],
+visual:"co2",
+observation:"The conceptual model represents carbon dioxide formation and the milky appearance associated with limewater.",
+conclusion:"Carbon dioxide can be obtained from the reaction represented in the textbook.",
+uses:["Fire extinguishers.","Soda water and soft drinks.","Manufacture of washing soda and baking soda.","Dry ice for cooling applications."],
+questions:[["Which gas turns limewater milky?",["Oxygen","Carbon dioxide","Hydrogen"],1]]
+},
+
+{
+id:"co",symbol:"CO",name:"Carbon monoxide",
+intro:"Carbon monoxide is formed when carbon burns with insufficient oxygen.",
+equations:["2C + O₂ → 2CO"],
+properties:["Colourless gas.","Highly poisonous.","Combines with haemoglobin to form carboxyhaemoglobin."],
+observation:"The equation represents the formation of carbon monoxide during incomplete combustion.",
+conclusion:"Carbon monoxide is a poisonous compound of carbon.",
+visual:"co",
+questions:[["Carbon monoxide is:",["A poisonous gas","A harmless gas","A noble gas"],0]]
+},
+
+{
+id:"nitrogen",symbol:"N₂",name:"Nitrogen",
+intro:"Nitrogen is the most abundant gas in the atmosphere. It is essential for plant growth and living organisms.",
+properties:["Colourless and odourless gas.","Very low solubility in water.","Difficult to liquefy.","Contains a strong triple bond."],
+prep:"Nitrogen Fixation",
+prepText:"Atmospheric nitrogen becomes available to plants through natural processes. The textbook discusses fixation through thunder and lightning and through Rhizobium bacteria in the roots of leguminous plants. This is a conceptual process, not a laboratory preparation.",
+equations:["N₂ + O₂ → 2NO","2NO + O₂ → 2NO₂","4NO₂ + 2H₂O + O₂ → 4HNO₃"],
+visual:"nitrogen",
+observation:"The model represents the conversion of atmospheric nitrogen into compounds that can enter the soil.",
+conclusion:"Nitrogen fixation makes atmospheric nitrogen available to plants.",
+uses:["Preparation of ammonia.","Manufacture of nitrogenous fertilizers.","Liquid nitrogen as a refrigerant.","Inflating vehicle tyres."],
+questions:[["Which bacteria help in nitrogen fixation?",["Rhizobium","Yeast","Lactobacillus"],0]]
+},
+
+{
+id:"oxygen",symbol:"O₂",name:"Oxygen",
+intro:"Oxygen is an essential element for living organisms. It occurs in free and combined states in nature.",
+properties:["Colourless and odourless gas.","Slightly soluble in water.","Supports combustion.","Essential for respiration."],
+prep:"Laboratory Preparation of Oxygen",
+prepText:"The textbook describes oxygen formation through thermal decomposition of potassium permanganate. It also introduces industrial production by electrolysis of water. These are represented as digital learning models only.",
+equations:["2KMnO₄ → K₂MnO₄ + MnO₂ + O₂","2H₂O → 2H₂ + O₂"],
+visual:"oxygen",
+observation:"The digital model represents oxygen formation and the movement of gas bubbles towards a gas jar.",
+conclusion:"Oxygen can be obtained through the reactions represented in the textbook.",
+uses:["Supports combustion.","Artificial respiration.","Oxidising agent in rocket fuels.","Oxyacetylene welding."],
+questions:[["Which compound is used in the thermal decomposition model?",["Potassium permanganate","Sodium chloride","Calcium carbonate"],0]]
+},
+
+{
+id:"ozone",symbol:"O₃",name:"Ozone",
+intro:"Ozone is a form of oxygen containing three oxygen atoms. It is found more commonly in the stratosphere.",
+properties:["Molecular formula O₃.","Absorbs harmful ultraviolet radiation.","Helps protect life on Earth."],
+prep:"Ozone Formation and Ozone–Oxygen Cycle",
+prepText:"The textbook explains the formation of ozone from oxygen through ultraviolet radiation and the natural ozone–oxygen cycle. This is an atmospheric process, not a laboratory preparation.",
+equations:["O₂ + UV radiation → 2O","O₂ + O → O₃"],
+visual:"ozone",
+observation:"The model represents ozone formation and its role in absorbing ultraviolet radiation.",
+conclusion:"The ozone layer helps protect life from excessive harmful ultraviolet radiation.",
+extra:"Chlorofluorocarbons (CFCs) can contribute to ozone-layer depletion. September 16 is observed as International Ozone Day.",
+questions:[["What is the molecular formula of ozone?",["O₂","O₃","CO₂"],1]]
+},
+
+{
+id:"chlorine",symbol:"Cl₂",name:"Chlorine",
+intro:"Chlorine is a highly reactive non-metal belonging to the halogen family. It does not occur freely in nature.",
+properties:["Greenish-yellow gas.","Pungent smell.","Denser than air.","Toxic and harmful."],
+prep:"Laboratory Preparation of Chlorine",
+prepText:"The textbook gives the reaction of potassium permanganate with hydrochloric acid as a method of chlorine preparation. Chlorine is toxic; this section provides the equation and conceptual explanation only, without practical apparatus instructions or procedures.",
+equations:["2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 8H₂O + 5Cl₂"],
 visual:"chlorine",
-questions:[
-["Chlorine belongs to which family?",["Noble gases","Halogens","Alkali metals"],1],
-["What is the formula of chlorine gas?",["Cl","Cl₂","C₂"],1],
-["Chlorine is which type of substance?",["Toxic gas","Inert gas","Metal"],0]
-]
+observation:"The conceptual model represents chlorine as a product of the reaction.",
+conclusion:"Chlorine is a reactive and toxic non-metal gas.",
+extra:"Chlorine is used in bleaching, disinfectants and the preparation of certain chemicals. Its bleaching action requires moisture.",
+questions:[["Chlorine belongs to which family?",["Halogens","Noble gases","Alkali metals"],0]]
 }
+
+];
+
+function drawVisual(type){
+
+const visuals={
+
+oxygen:`
+<svg viewBox="0 0 420 230" aria-label="Oxygen preparation conceptual diagram">
+<rect x="30" y="20" width="65" height="135" rx="12" fill="white" stroke="#655"/>
+<path d="M35 95 Q60 85 90 95 V145 H35Z" fill="#8054a2"/>
+<path d="M62 20 V10 H120 Q130 10 130 20 H340 V105" fill="none" stroke="#655" stroke-width="6"/>
+<path d="M310 105 V190 H385 V105" fill="#bde4ee" fill-opacity=".6" stroke="#655" stroke-width="4"/>
+<text x="62" y="174" text-anchor="middle" font-size="12">Test tube</text>
+<text x="347" y="210" text-anchor="middle" font-size="12">Gas jar</text>
+<path d="M43 195 Q30 165 58 155 Q55 180 75 178 Q90 160 91 185 Q85 210 43 195" fill="#efaa35"/>
+<circle class="bubble" cx="350" cy="165" r="6" fill="#3c99bd"/>
+<circle class="bubble b2" cx="365" cy="175" r="5" fill="#3c99bd"/>
+<circle class="bubble b3" cx="340" cy="180" r="5" fill="#3c99bd"/>
+</svg>
+<p>Digital representation of oxygen formation and gas collection.</p>`,
+
+hydrogen:`
+<svg viewBox="0 0 420 210">
+<rect x="40" y="25" width="340" height="145" rx="15" fill="#e1eee8" stroke="#668c72" stroke-width="3"/>
+<circle class="bubble" cx="150" cy="120" r="9" fill="#55a8c5"/>
+<circle class="bubble b2" cx="200" cy="130" r="9" fill="#55a8c5"/>
+<circle class="bubble b3" cx="260" cy="120" r="9" fill="#55a8c5"/>
+<text x="210" y="70" text-anchor="middle" font-size="22">H₂</text>
+<text x="210" y="195" text-anchor="middle">Hydrogen gas formation model</text>
+</svg>`,
+
+co2:`
+<svg viewBox="0 0 420 210">
+<rect x="45" y="25" width="120" height="145" rx="12" fill="#d5e8ed" stroke="#557"/>
+<rect x="255" y="25" width="120" height="145" rx="12" fill="#fff" stroke="#557"/>
+<circle class="bubble" cx="105" cy="120" r="7" fill="#70a9bb"/>
+<circle class="bubble b2" cx="125" cy="140" r="7" fill="#70a9bb"/>
+<path d="M165 90 H255" stroke="#557" stroke-width="5"/>
+<path d="M255 90 V110" stroke="#557" stroke-width="5"/>
+<text x="105" y="190" text-anchor="middle">Gas model</text>
+<text x="315" y="190" text-anchor="middle">Limewater concept</text>
+</svg>`,
+
+nitrogen:`
+<svg viewBox="0 0 420 210">
+<circle cx="210" cy="40" r="28" fill="#b8d9ed"/>
+<text x="210" y="45" text-anchor="middle">N₂</text>
+<path d="M210 70 V105 M200 95 L210 105 L220 95" stroke="#547d6d" stroke-width="3" fill="none"/>
+<rect x="105" y="110" width="210" height="65" rx="12" fill="#c8dfae"/>
+<text x="210" y="140" text-anchor="middle">Soil compounds</text>
+<text x="210" y="160" text-anchor="middle" font-size="12">Plant nitrogen uptake</text>
+</svg>`,
+
+carbon:`
+<svg viewBox="0 0 420 210">
+<g class="atom">
+<circle cx="100" cy="95" r="35" fill="#555"/>
+<circle cx="210" cy="95" r="35" fill="#333"/>
+<circle cx="320" cy="95" r="35" fill="#888"/>
+</g>
+<text x="100" y="155" text-anchor="middle">Diamond</text>
+<text x="210" y="155" text-anchor="middle">Graphite</text>
+<text x="320" y="155" text-anchor="middle">Graphene</text>
+</svg>`,
+
+co:`
+<svg viewBox="0 0 420 190">
+<circle cx="170" cy="85" r="35" fill="#444"/>
+<circle cx="245" cy="85" r="35" fill="#b64e4e"/>
+<path d="M205 85 H210" stroke="#333" stroke-width="5"/>
+<text x="210" y="155" text-anchor="middle">Carbon monoxide molecule</text>
+</svg>`,
+
+ozone:`
+<svg viewBox="0 0 420 190">
+<g class="atom">
+<circle cx="135" cy="90" r="28" fill="#70a7c4"/>
+<circle cx="210" cy="90" r="28" fill="#70a7c4"/>
+<circle cx="285" cy="90" r="28" fill="#70a7c4"/>
+</g>
+<text x="210" y="155" text-anchor="middle">O₃ – Ozone molecule</text>
+</svg>`,
+
+chlorine:`
+<svg viewBox="0 0 420 190">
+<circle class="atom" cx="165" cy="85" r="38" fill="#b5bd59"/>
+<circle class="atom" cx="245" cy="85" r="38" fill="#b5bd59"/>
+<text x="205" y="155" text-anchor="middle">Cl₂ – Chlorine molecule</text>
+</svg>`
+
 };
-
-function showElement(key,button){
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- const e=elements[key];
-
- let visual="";
-
- if(key==="oxygen"){
- visual=`
- <svg viewBox="0 0 440 260" role="img" aria-label="Conceptual oxygen preparation apparatus">
- <rect x="35" y="25" width="65" height="155" rx="13" fill="#ffffff" stroke="#66533c" stroke-width="4"/>
- <path d="M40 100 Q65 90 95 100 L95 170 Q65 185 40 170Z" fill="#8b55a5"/>
- <text x="67" y="195" text-anchor="middle" font-size="12">Test tube</text>
- <path d="M67 25 V15 H120 Q130 15 130 25 H365 V110" fill="none" stroke="#66533c" stroke-width="7" stroke-linecap="round"/>
- <path d="M330 110 V220 H405 V110" fill="#c8e5ed" fill-opacity=".45" stroke="#66533c" stroke-width="4"/>
- <text x="368" y="240" text-anchor="middle" font-size="12">Gas jar</text>
- <g class="flame">
- <path d="M48 215 Q35 185 65 170 Q58 195 80 200 Q88 175 95 190 Q108 220 72 225Z" fill="#f0a52e"/>
- </g>
- <text x="72" y="245" text-anchor="middle" font-size="12">Heat source</text>
- <circle class="bubble" cx="365" cy="190" r="6"/>
- <circle class="bubble b2" cx="385" cy="210" r="5"/>
- <circle class="bubble b3" cx="355" cy="205" r="4"/>
- </svg>
- <p>Observe the conceptual movement of oxygen bubbles towards the gas jar.</p>
- <button class="action" onclick="restartAnimation()">▶ Replay Animation</button>`;
- }
-
- if(key==="hydrogen"){
- visual=`
- <svg viewBox="0 0 440 220">
- <rect x="20" y="20" width="400" height="180" rx="15" fill="#e4f0e9" stroke="#668c72" stroke-width="2"/>
- <g class="particle">
- <circle cx="110" cy="90" r="23" fill="#91b9d7"/>
- <circle cx="130" cy="90" r="23" fill="#91b9d7"/>
- <circle cx="250" cy="130" r="23" fill="#91b9d7"/>
- <circle cx="270" cy="130" r="23" fill="#91b9d7"/>
- </g>
- <text x="120" y="155" text-anchor="middle" font-size="14">H₂</text>
- <text x="260" y="185" text-anchor="middle" font-size="14">Hydrogen molecules</text>
- </svg>
- <p>Explore the molecular representation of hydrogen.</p>`;
- }
-
- if(key==="chlorine"){
- visual=`
- <svg viewBox="0 0 440 220">
- <rect x="20" y="20" width="400" height="180" rx="15" fill="#edf0d7" stroke="#8d9551" stroke-width="2"/>
- <g class="particle">
- <circle cx="160" cy="100" r="35" fill="#b5bd59"/>
- <circle cx="215" cy="100" r="35" fill="#b5bd59"/>
- </g>
- <text x="187" y="165" text-anchor="middle" font-size="18">Cl₂</text>
- <text x="187" y="185" text-anchor="middle" font-size="13">Chlorine molecule</text>
- </svg>
- <p>Explore the molecular representation of chlorine.</p>`;
- }
-
- document.getElementById("content").innerHTML=`
- <section class="panel">
- <h2>${e.name} (${e.symbol})</h2>
- <h3>1. Introduction</h3>
- <p>${e.intro}</p>
- </section>
-
- <section class="panel">
- <h3>2. Properties</h3>
- <ul>${e.properties.map(p=>`<li>${p}</li>`).join("")}</ul>
- </section>
-
- <section class="panel">
- <h3>3. Laboratory Preparation – Virtual Model</h3>
- <div class="info">${e.preparation}</div>
- <div class="lab">${visual}</div>
- </section>
-
- <section class="panel">
- <h3>4. Chemical Equation / Representation</h3>
- <div class="equation">${e.equation}</div>
- </section>
-
- <section class="panel">
- <h3>5. Observation</h3>
- <p>${e.observation}</p>
- <h3>6. Conclusion</h3>
- <p>${e.conclusion}</p>
- </section>
-
- <section class="panel">
- <h3>7. Check Your Understanding</h3>
- <div id="quiz"></div>
- <p id="feedback"></p>
- </section>
- `;
-
- const quiz=document.getElementById("quiz");
- e.questions.forEach((q,i)=>{
- let div=document.createElement("div");
- div.className="quiz-question";
- let title=document.createElement("p");
- title.innerHTML="<b>"+(i+1)+". "+q[0]+"</b>";
- div.appendChild(title);
- q[1].forEach((option,j)=>{
- let btn=document.createElement("button");
- btn.textContent=option;
- btn.onclick=()=>{
- if(j===q[2]){
- document.getElementById("feedback").textContent="Correct! Well done.";
- }else{
- document.getElementById("feedback").textContent="Try again. Think carefully!";
- }
- };
- div.appendChild(btn);
- });
- quiz.appendChild(div);
- });
+return visuals[type]||"";
 }
 
-function restartAnimation(){
- const bubble=document.querySelectorAll(".bubble");
- bubble.forEach(b=>{
- b.style.animation="none";
- void b.offsetWidth;
- b.style.animation="";
- });
+function showTopic(id,button){
+document.querySelectorAll(".card").forEach(c=>c.classList.remove("selected"));
+button.classList.add("selected");
+
+const t=topics.find(x=>x.id===id);
+let html=`
+<h2>${t.name} (${t.symbol})</h2>
+<h3>Introduction</h3>
+<p>${t.intro}</p>`;
+
+if(t.prep){
+html+=`
+<h3>${t.prep}</h3>
+<div class="note">${t.prepText}</div>
+<div class="visual">${drawVisual(t.visual)}</div>`;
+}else if(t.visual){
+html+=`
+<h3>Conceptual Model</h3>
+<div class="visual">${drawVisual(t.visual)}</div>`;
 }
 
-showElement("oxygen",document.querySelector("nav button"));
+if(t.properties){
+html+=`<h3>Properties</h3><ul>${t.properties.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+
+if(t.equations){
+html+=`<h3>Chemical Equations</h3>${t.equations.map(x=>`<div class="eq">${x}</div>`).join("")}`;
+}
+
+if(t.observation){
+html+=`<h3>Observation</h3><p>${t.observation}</p>`;
+}
+if(t.conclusion){
+html+=`<h3>Conclusion</h3><p>${t.conclusion}</p>`;
+}
+if(t.uses){
+html+=`<h3>Uses</h3><ul>${t.uses.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+if(t.extra){
+html+=`<div class="note">${t.extra}</div>`;
+}
+if(t.questions){
+html+=`<div class="quiz"><h3>Check Your Understanding</h3>
+<p>${t.questions[0][0]}</p>
+${t.questions[0][1].map((o,i)=>`<button onclick="checkAnswer(this,${i},${t.questions[0][2]})">${o}</button>`).join("")}
+<p class="feedback"></p></div>`;
+}
+
+document.getElementById("content").innerHTML=html;
+document.getElementById("content").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function checkAnswer(btn,selected,correct){
+const area=btn.parentElement;
+const feedback=area.querySelector(".feedback");
+if(selected===correct){
+feedback.textContent="Correct! Well done.";
+feedback.style.color="green";
+}else{
+feedback.textContent="Try again. Think carefully.";
+feedback.style.color="#b34b36";
+}
+}
+
+const menu=document.getElementById("menu");
+topics.forEach(t=>{
+const b=document.createElement("button");
+b.className="card";
+b.innerHTML=`<span class="symbol">${t.symbol}</span><strong>${t.name}</strong>`;
+b.onclick=()=>showTopic(t.id,b);
+menu.appendChild(b);
+});
 </script>
 </body>
 </html>
+
 
  
 
