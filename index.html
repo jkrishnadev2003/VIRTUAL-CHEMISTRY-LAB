@@ -111,6 +111,38 @@ loadLab(0);
 #oxygen-virtual-lab textarea{width:100%;min-height:90px;padding:10px;border:1px solid #9bb5ca;border-radius:8px}
 #oxygen-virtual-lab .status{padding:10px;background:#e8f5e9;border-radius:8px;margin-top:10px}
 #oxygen-virtual-lab .step-note{background:#fff8dc;padding:12px;border-radius:9px}
+
+/* Real-time visual animation */
+#oxygen-virtual-lab .heat{
+  opacity:0;
+  transform-origin:center bottom;
+}
+#oxygen-virtual-lab.running .heat{
+  opacity:1;
+}
+#oxygen-virtual-lab .flame{
+  transform-origin:center bottom;
+  animation:flameMove .35s infinite alternate;
+}
+@keyframes flameMove{
+  from{transform:scaleY(.8) scaleX(.9);opacity:.75}
+  to{transform:scaleY(1.15) scaleX(1.08);opacity:1}
+}
+#oxygen-virtual-lab .oxy-crystal{
+  transition:fill 5s,opacity 5s;
+}
+#oxygen-virtual-lab.running .oxy-crystal{
+  fill:#78945c;
+}
+#oxygen-virtual-lab .oxygen-bubbles{
+  opacity:0;
+}
+#oxygen-virtual-lab.running .oxygen-bubbles{
+  opacity:1;
+}
+#oxygen-virtual-lab .gas-fill{
+  transition:height 8s linear;
+}
 </style>
 
 <h2>🧪 Virtual Laboratory: Preparation of Oxygen</h2>
@@ -146,17 +178,38 @@ loadLab(0);
 <path class="glass" d="M365 130 L365 250 L455 250 L455 130"/>
 <rect id="oxy-jar-water" x="369" y="247" width="82" height="0" class="liquid"/>
 <text x="410" y="275" text-anchor="middle" font-size="12" fill="#26364a">Gas jar</text>
-<!-- Heat -->
+
+<!-- Virtual burner and moving flame -->
 <g class="heat">
-<path d="M65 235 Q50 220 70 205 Q65 225 85 215 Q105 230 90 240" fill="#ff9d35" stroke="#ed6b20" stroke-width="3"/>
-<path d="M78 235 Q70 220 84 212 Q82 228 94 235" fill="#ffe16b"/>
+  <rect x="57" y="237" width="50" height="7" rx="3" fill="#566477"/>
+  <rect x="70" y="244" width="25" height="9" rx="3" fill="#566477"/>
+  <g class="flame">
+    <path d="M82 237 C55 220 85 203 79 187 C108 207 105 222 82 237Z"
+      fill="#ff8b22"/>
+    <path d="M82 235 C69 222 87 214 83 201 C100 219 94 229 82 235Z"
+      fill="#ffe45c"/>
+  </g>
+  <text x="82" y="268" text-anchor="middle" font-size="11" fill="#26364a">Burner</text>
 </g>
-<!-- Bubble path -->
-<g>
-<circle class="bubble b1" cx="82" cy="65" r="6"/>
-<circle class="bubble b2" cx="82" cy="65" r="5"/>
-<circle class="bubble b3" cx="82" cy="65" r="7"/>
-<circle class="bubble b4" cx="82" cy="65" r="4"/>
+
+<!-- Oxygen bubbles travelling through delivery tube -->
+<g class="oxygen-bubbles">
+  <circle cx="82" cy="175" r="5" fill="#fff" stroke="#168dcc" stroke-width="2">
+    <animateMotion dur="4s" repeatCount="indefinite"
+      path="M0 0 C0 -70 0 -130 15 -145 L300 -145 Q328 -145 328 -115 L328 -45"/>
+  </circle>
+  <circle cx="82" cy="175" r="5" fill="#fff" stroke="#168dcc" stroke-width="2">
+    <animateMotion dur="4s" begin="1s" repeatCount="indefinite"
+      path="M0 0 C0 -70 0 -130 15 -145 L300 -145 Q328 -145 328 -115 L328 -45"/>
+  </circle>
+  <circle cx="82" cy="175" r="5" fill="#fff" stroke="#168dcc" stroke-width="2">
+    <animateMotion dur="4s" begin="2s" repeatCount="indefinite"
+      path="M0 0 C0 -70 0 -130 15 -145 L300 -145 Q328 -145 328 -115 L328 -45"/>
+  </circle>
+  <circle cx="82" cy="175" r="5" fill="#fff" stroke="#168dcc" stroke-width="2">
+    <animateMotion dur="4s" begin="3s" repeatCount="indefinite"
+      path="M0 0 C0 -70 0 -130 15 -145 L300 -145 Q328 -145 328 -115 L328 -45"/>
+  </circle>
 </g>
 </svg>
 </div>
@@ -218,15 +271,33 @@ explanation.textContent='The virtual setup is ready. Press Run Simulation to obs
 });
 
 run.addEventListener('click',()=>{
-stage.classList.add('running');
-jar.setAttribute('height','85');
-jar.setAttribute('y','162');
-run.disabled=true;
-status.textContent='Simulation running: virtual heating and gas formation are being represented.';
-explanation.textContent='In this digital model, potassium permanganate undergoes thermal decomposition. Oxygen gas is represented by moving bubbles travelling through the delivery tube into the gas jar.';
-equation.innerHTML='<strong>2 KMnO₄ → K₂MnO₄ + MnO₂ + O₂</strong><br><small>Potassium permanganate → Potassium manganate + Manganese dioxide + Oxygen</small>';
-});
+  stage.classList.add('running');
 
+  jar.setAttribute('y','130');
+  jar.setAttribute('height','115');
+  jar.setAttribute('fill','#c8edff');
+
+  run.disabled=true;
+
+  status.textContent =
+    'Heating started! Observe the decomposition and oxygen gas formation.';
+
+  explanation.innerHTML =
+    '<b>Stage 1:</b> The burner provides heat to the virtual test tube.'+
+    '<br><b>Stage 2:</b> Potassium permanganate undergoes thermal decomposition.'+
+    '<br><b>Stage 3:</b> Oxygen bubbles travel through the delivery tube.'+
+    '<br><b>Stage 4:</b> Oxygen collects inside the gas jar.';
+
+  equation.innerHTML =
+    '<b>2 KMnO₄ → K₂MnO₄ + MnO₂ + O₂</b>';
+
+  const crystals=root.querySelectorAll('circle');
+  setTimeout(()=>{
+    crystals.forEach(c=>{
+      c.setAttribute('fill','#78945c');
+    });
+  },4000);
+});
 root.querySelector('#oxy-reset').addEventListener('click',()=>{
 checks.forEach(c=>c.checked=false);
 count.textContent='Selected: 0 / 4';
