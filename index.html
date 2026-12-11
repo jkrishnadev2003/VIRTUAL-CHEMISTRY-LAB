@@ -1,416 +1,357 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183f35">
-<title>Virtual Chemistry Lab | Non-metals</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Chemistry Laboratory</title>
+
 <style>
-:root{--ink:#20372f;--green:#245747;--cream:#fbf5e8;--paper:#fffdf7;--gold:#d79b42;--muted:#68756d;--line:#e7dcc7;--rose:#f4e4d9}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(120deg,#173d34,#326b54);color:#fff;padding:28px 18px 24px}
-.wrap{max-width:1050px;margin:auto;padding:0 16px}header .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:#f0d7a8}h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.3rem);line-height:1.08;margin:.35rem 0}header p{max-width:680px;color:#e6eee8;margin:.65rem 0 0}
-.notice{margin:18px auto 0;background:#fff4df;border:1px solid #ecd5a9;border-radius:14px;padding:12px 14px;color:#5b4727;font-size:.92rem}
-main{padding:22px 0 50px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-h2{font:700 1.55rem Georgia,serif;margin:0 0 10px}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.module{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 3px 12px #4b3a1a0b;transition:.18s}
-.module:hover,.module.active{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 7px 18px #4b3a1a13}
-.module .num{font-size:.75rem;color:#9a6b27;letter-spacing:.1em;font-weight:700}.module strong{display:block;font:700 1.18rem Georgia,serif;margin:5px 0}.module small{color:var(--muted)}
-.lab{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:0 5px 22px #4b3a1a0b}
-.labhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
-.pill{display:inline-block;background:#e7efe7;color:#245747;border-radius:99px;padding:4px 10px;font-size:.78rem;font-weight:700}
-.labgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
-@media(max-width:720px){.labgrid{grid-template-columns:1fr}}
-.panel{background:#faf6ed;border:1px solid var(--line);border-radius:14px;padding:15px}
-.panel h3{font:700 1.08rem Georgia,serif;margin:0 0 10px}
-.visual{min-height:185px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#fff 0,#f1eadb 75%);display:grid;place-items:center;padding:15px;text-align:center;margin-bottom:12px}
-.molecule{font:700 clamp(2rem,8vw,3.2rem) Georgia,serif;color:var(--green);letter-spacing:.05em}
-.atomrow{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
-.atom{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:inset -6px -7px 0 #0002,0 3px 8px #0002}
-.c1{background:#31383d}.c2{background:#c34f48}.c3{background:#d4a13d}.c4{background:#547da5}.c5{background:#62966e}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-button,select{font:inherit}button.action{border:0;border-radius:10px;padding:9px 13px;background:var(--green);color:white;cursor:pointer;font-weight:650}button.secondary{background:#eee5d5;color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #d79b42;outline-offset:2px}
-select{border:1px solid var(--line);border-radius:10px;background:white;padding:9px;max-width:100%}
-.result{background:#eaf1e9;border-left:4px solid #5c8b68;padding:10px 12px;border-radius:8px;margin-top:10px;min-height:48px}
-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:#f2eadb}
-.quiz{margin-top:14px}.quiz label{display:block;margin:7px 0}.quiz input{margin-right:7px}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 28px}
-[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#f5edda;
+ color:#49351f;
+}
+header{
+ text-align:center;
+ padding:30px 15px;
+ background:#e5d2ad;
+ border-bottom:4px double #987344;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:10px 0 0}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:18px;
+ background:#efe2c8;
+}
+nav button,.action{
+ border:1px solid #987344;
+ background:#795b38;
+ color:white;
+ padding:12px 20px;
+ border-radius:8px;
+ cursor:pointer;
+ font-size:16px;
+}
+nav button.active,nav button:hover,.action:hover{
+ background:#b1844e;
+}
+main{
+ max-width:950px;
+ margin:25px auto;
+ padding:15px;
+}
+.panel{
+ background:#fffaf0;
+ border:1px solid #d4bd94;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:20px;
+ box-shadow:0 3px 10px #76552a18;
+}
+h2{color:#79542e}
+h3{color:#987044}
+.lab{
+ background:#f1e6d0;
+ border:1px dashed #aa8c60;
+ border-radius:12px;
+ padding:15px;
+ text-align:center;
+}
+svg{max-width:100%;height:auto}
+.bubble{
+ fill:#65a9d0;
+ animation:rise 2.5s linear infinite;
+}
+.b2{animation-delay:.7s}
+.b3{animation-delay:1.4s}
+@keyframes rise{
+ 0%{transform:translateY(0);opacity:0}
+ 20%{opacity:1}
+ 100%{transform:translateY(-100px);opacity:0}
+}
+.flame{
+ transform-origin:center bottom;
+ animation:flicker .35s infinite alternate;
+}
+@keyframes flicker{
+ from{transform:scaleY(.85)}
+ to{transform:scaleY(1.1)}
+}
+.particle{
+ animation:float 2s ease-in-out infinite alternate;
+}
+@keyframes float{
+ to{transform:translateY(-12px)}
+}
+.equation{
+ text-align:center;
+ font-size:21px;
+ background:#eee0c3;
+ padding:15px;
+ border-radius:8px;
+ font-weight:bold;
+}
+.info{
+ background:#f4ead6;
+ padding:14px;
+ border-left:4px solid #a47b48;
+ margin:12px 0;
+}
+.quiz-question{margin:15px 0}
+.quiz-question button{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:10px;
+ margin:7px 0;
+ border:1px solid #c5aa7e;
+ border-radius:7px;
+ background:#fffaf0;
+ color:#49351f;
+ cursor:pointer;
+}
+.quiz-question button:hover{background:#ead9b9}
+#feedback{font-weight:bold;margin-top:12px}
+footer{
+ text-align:center;
+ padding:20px;
+ background:#e5d2ad;
+}
+.hidden{display:none}
 </style>
 </head>
+
 <body>
-<header><div class="wrap"><div class="eyebrow">Explore • Observe • Understand</div><h1>Virtual Chemistry Lab</h1><p>Interactive, classroom-friendly simulations for the chapter <em>Non-metals</em>. Explore molecular models, record observations and check your understanding.</p></div></header>
-<div class="wrap"><div class="notice"><strong>Learning safety:</strong> These are conceptual digital simulations only. No real chemicals, flames, gas preparation or physical experiments are involved.</div></div>
-<main class="wrap">
-<div class="topline"><div><h2>Choose a virtual lab</h2><div class="muted">Select a topic to begin your exploration.</div></div><span class="pill" id="progress">0 / 8 explored</span></div>
-<section class="grid" id="modules" aria-label="Virtual lab modules"></section>
-<section class="lab" id="lab" aria-live="polite">
-<div class="labhead"><div><span class="pill" id="tag">LAB 01</span><h2 id="labTitle" style="margin:8px 0 2px">Meet Non-metals</h2><div class="muted" id="labIntro"></div></div><button class="action secondary" id="reset">Reset lab</button></div>
-<div class="labgrid">
-<div class="panel"><h3>Simulation bench</h3><div class="visual" id="visual"></div><div id="controls" class="controls"></div><div class="result" id="result">Choose an action to begin.</div></div>
-<div class="panel"><h3>Observation notes</h3><p id="prompt" class="muted"></p><table><thead><tr><th>What to observe</th><th>Record</th></tr></thead><tbody id="observations"><tr><td>Initial observation</td><td>Not recorded</td></tr></tbody></table><div class="quiz"><h3>Quick check</h3><div id="question"></div><div id="answers"></div><button class="action" id="check">Check answer</button><div class="result" id="feedback">Choose an answer and check it.</div></div></div>
-</div>
-</section>
+
+<header>
+<h1>⚗️ Virtual Chemistry Laboratory</h1>
+<p>Explore the World of Non-metals</p>
+<p>Interactive Digital Learning Experience</p>
+</header>
+
+<nav>
+<button class="active" onclick="showElement('oxygen',this)">Oxygen</button>
+<button onclick="showElement('hydrogen',this)">Hydrogen</button>
+<button onclick="showElement('chlorine',this)">Chlorine</button>
+</nav>
+
+<main>
+<div id="content"></div>
 </main>
-<footer>Virtual Chemistry Lab • For learning and conceptual understanding</footer>
-<script>
-const labs=[
-{title:"Meet Non-metals",short:"Properties identification",intro:"Explore common physical properties of non-metals through a digital sample display.",prompt:"Compare the sample cards. Which general properties are commonly associated with many non-metals? Remember that there are exceptions.",visual:()=>`<div><div class="atomrow"><div class="atom c1">C</div><div class="atom c4">S</div><div class="atom c3">P</div><div class="atom c5">O</div></div><p class="muted">Digital sample collection</p></div>`,controls:[["Show properties","Many non-metals are poor conductors of heat and electricity, and solid non-metals are often brittle. These are general trends, not rules without exceptions."],["Compare with metals","Metals are generally lustrous, malleable and good conductors. Graphite is an important exception among non-metals because it conducts electricity."]],obs:["Appearance","Conductivity","Mechanical nature"],q:"Which non-metal is a well-known exception because it conducts electricity?",a:["Sulphur","Graphite","Oxygen"],correct:1,explain:"Graphite, a form of carbon, can conduct electricity."},
-{title:"Hydrogen",short:"Molecular model",intro:"Study the simplest molecular model of hydrogen and its place in the periodic table.",prompt:"Use the model to identify the atoms present in a hydrogen molecule.",visual:()=>`<div><div class="atomrow"><div class="atom c4">H</div><div class="atom c4">H</div></div><div class="molecule">H₂</div><p class="muted">Two hydrogen atoms form one diatomic molecule.</p></div>`,controls:[["Show molecule","A hydrogen molecule contains two hydrogen atoms joined by a covalent bond."],["Show key idea","Hydrogen is a non-metal and commonly exists as diatomic molecules (H₂)."]],obs:["Atoms in one molecule","Molecular formula","Bond type"],q:"How many hydrogen atoms are present in one H₂ molecule?",a:["1","2","3"],correct:1,explain:"The subscript 2 indicates two hydrogen atoms in one molecule."},
-{title:"Carbon",short:"Diamond and graphite",intro:"Compare two allotropes of carbon using simple structural models.",prompt:"Switch between the two models and compare how the carbon atoms are arranged.",visual:()=>`<div><div class="molecule">C — C — C</div><p class="muted">Choose a structure below</p></div>`,controls:[["Diamond model","Diamond has a strong three-dimensional network in which each carbon atom is covalently bonded to four other carbon atoms."],["Graphite model","Graphite consists of layers of carbon atoms. Each carbon atom is bonded to three others within a layer; the layers can slide over one another."]],obs:["Structure selected","Arrangement","One property"],q:"Which form of carbon has a layered structure?",a:["Diamond","Graphite","Both have identical structures"],correct:1,explain:"Graphite has layers of carbon atoms."},
-{title:"Carbon Compounds",short:"Carbon dioxide model",intro:"Explore a simple model of carbon dioxide and the atoms in its formula.",prompt:"Read the molecular model and count the atoms represented by the formula CO₂.",visual:()=>`<div class="atomrow"><div class="atom c2">O</div><div class="atom c1">C</div><div class="atom c2">O</div></div><div class="molecule">CO₂</div>`,controls:[["Count atoms","CO₂ contains one carbon atom and two oxygen atoms: three atoms in total."],["Show formula meaning","The absence of a subscript after C means one carbon atom. The subscript 2 after O means two oxygen atoms."]],obs:["Carbon atoms","Oxygen atoms","Total atoms"],q:"How many atoms are there in one molecule of CO₂?",a:["2","3","4"],correct:1,explain:"One carbon + two oxygen atoms = three atoms."},
-{title:"Nitrogen",short:"Nitrogen molecule",intro:"Explore the diatomic molecular model of nitrogen.",prompt:"Observe the two-atom model and identify the molecular formula.",visual:()=>`<div class="atomrow"><div class="atom c4">N</div><div class="atom c4">N</div></div><div class="molecule">N₂</div>`,controls:[["Show structure","Nitrogen commonly exists as N₂. The two nitrogen atoms are joined by a strong triple covalent bond."],["Show atmosphere fact","Nitrogen makes up about 78% of Earth's dry atmosphere."]],obs:["Atoms per molecule","Formula","Bond"],q:"What is the molecular formula of nitrogen gas?",a:["N","N₂","N₃"],correct:1,explain:"Nitrogen gas is commonly represented as N₂."},
-{title:"Oxygen",short:"Oxygen molecule",intro:"Explore the molecular model of oxygen and its role in respiration and combustion.",prompt:"Study the oxygen molecule model and count the atoms.",visual:()=>`<div class="atomrow"><div class="atom c2">O</div><div class="atom c2">O</div></div><div class="molecule">O₂</div>`,controls:[["Show molecule","An oxygen molecule contains two oxygen atoms joined by a double covalent bond."],["Show role","Oxygen is essential for aerobic respiration and supports combustion. This is a conceptual explanation, not an experiment."]],obs:["Atoms per molecule","Formula","One role"],q:"How many oxygen atoms are in O₂?",a:["1","2","4"],correct:1,explain:"The subscript 2 represents two oxygen atoms."},
-{title:"Ozone",short:"Ozone molecule and layer",intro:"Explore the difference between an oxygen molecule and an ozone molecule.",prompt:"Compare the formulas O₂ and O₃. How many oxygen atoms are present in an ozone molecule?",visual:()=>`<div class="atomrow"><div class="atom c2">O</div><div class="atom c2">O</div><div class="atom c2">O</div></div><div class="molecule">O₃</div>`,controls:[["Show molecule","Ozone is a form of oxygen made up of three oxygen atoms in each molecule."],["Show atmosphere role","The ozone layer in the stratosphere absorbs much of the Sun's harmful ultraviolet radiation."]],obs:["Formula","Atoms per molecule","Atmospheric role"],q:"What is the formula of ozone?",a:["O","O₂","O₃"],correct:2,explain:"Ozone has three oxygen atoms per molecule: O₃."},
-{title:"Chlorine",short:"Molecule and uses",intro:"Study the molecular formula of chlorine and selected uses in everyday life.",prompt:"Observe the molecular model. The simulation describes properties and uses only; it does not model handling chlorine gas.",visual:()=>`<div class="atomrow"><div class="atom c5">Cl</div><div class="atom c5">Cl</div></div><div class="molecule">Cl₂</div>`,controls:[["Show molecule","A chlorine molecule consists of two chlorine atoms and is represented as Cl₂."],["Show uses","Chlorine compounds are used in water disinfection and bleaching. Chlorine gas itself is hazardous and must only be studied through safe learning materials."]],obs:["Formula","Atoms per molecule","One use"],q:"What is the formula of a chlorine molecule?",a:["Cl","Cl₂","Cl₃"],correct:1,explain:"A chlorine molecule contains two chlorine atoms: Cl₂."}
-];
-let current=0,visited=new Set(),selected=null;
-const $=id=>document.getElementById(id);
-function renderModules(){ $("modules").innerHTML=labs.map((l,i)=>`<button class="module ${i===current?'active':''}" data-i="${i}"><span class="num">VIRTUAL LAB 0${i+1}</span><strong>${l.title}</strong><small>${l.short}</small></button>`).join("");document.querySelectorAll(".module").forEach(b=>b.addEventListener("click",()=>loadLab(+b.dataset.i)));}
-function loadLab(i){current=i;selected=null;const l=labs[i];$("tag").textContent=`LAB 0${i+1}`;$("labTitle").textContent=l.title;$("labIntro").textContent=l.intro;$("prompt").textContent=l.prompt;$("visual").innerHTML=l.visual();$("controls").innerHTML=l.controls.map((c,j)=>`<button class="action ${j?'secondary':''}" data-j="${j}">${c[0]}</button>`).join("");document.querySelectorAll("#controls button").forEach(b=>b.addEventListener("click",()=>{const c=l.controls[+b.dataset.j];$("result").textContent=c[1];visited.add(current);updateProgress();}));$("observations").innerHTML=l.obs.map(x=>`<tr><td>${x}</td><td>Observe and record</td></tr>`).join("");$("question").textContent=l.q;$("answers").innerHTML=l.a.map((a,j)=>`<label><input type="radio" name="answer" value="${j}">${a}</label>`).join("");$("feedback").textContent="Choose an answer and check it.";$("result").textContent="Choose a simulation action to begin.";$("check").onclick=()=>{const v=document.querySelector('input[name="answer"]:checked');if(!v){$("feedback").textContent="Please select an answer first.";return;}if(+v.value===l.correct){$("feedback").textContent="Correct! "+l.explain;visited.add(current);updateProgress();}else{$("feedback").textContent="Not quite. Review the model and try again."}};renderModules();}
-function updateProgress(){$("progress").textContent=`${visited.size} / 8 explored`;}
-$("reset").addEventListener("click",()=>loadLab(current));
-loadLab(0);
-</script>
 
-<section id="oxygen-virtual-lab">
-<style>
-#oxygen-virtual-lab{font-family:Arial,sans-serif;color:#26364a;background:#f0f7ff;padding:18px;border-radius:16px;margin:20px 0}
-#oxygen-virtual-lab *{box-sizing:border-box}
-#oxygen-virtual-lab h2{text-align:center;color:#174b7a}
-#oxygen-virtual-lab h3{color:#245c86}
-#oxygen-virtual-lab .oxy-card{background:white;padding:15px;border-radius:13px;margin:13px 0;box-shadow:0 2px 8px #b8c9d8}
-#oxygen-virtual-lab .oxy-choice{display:inline-block;background:#e6f2ff;padding:10px;margin:5px;border-radius:9px}
-#oxygen-virtual-lab button{border:0;border-radius:9px;padding:11px 16px;margin:5px;background:#1769aa;color:white;font-weight:bold}
-#oxygen-virtual-lab button:disabled{opacity:.4}
-#oxygen-virtual-lab .oxy-stage{position:relative;background:linear-gradient(#eaf7ff,#d9eafa);height:300px;border-radius:12px;overflow:hidden}
-#oxygen-virtual-lab svg{width:100%;height:100%;position:absolute;inset:0}
-#oxygen-virtual-lab .tube{fill:#fff;stroke:#526c83;stroke-width:5}
-#oxygen-virtual-lab .glass{fill:#ffffffaa;stroke:#526c83;stroke-width:4}
-#oxygen-virtual-lab .liquid{fill:#a8d9ff;opacity:.8}
-#oxygen-virtual-lab .heat{opacity:0;transition:opacity .5s}
-#oxygen-virtual-lab.running .heat{opacity:1}
-#oxygen-virtual-lab .bubble{opacity:0;fill:#fff;stroke:#2694d6;stroke-width:2}
-#oxygen-virtual-lab.running .bubble{opacity:1}
-#oxygen-virtual-lab .b1{animation:travel 2.8s linear infinite}
-#oxygen-virtual-lab .b2{animation:travel 2.8s 0.7s linear infinite}
-#oxygen-virtual-lab .b3{animation:travel 2.8s 1.4s linear infinite}
-#oxygen-virtual-lab .b4{animation:travel 2.8s 2.1s linear infinite}
-@keyframes travel{
-0%{transform:translate(0px,0px);opacity:0}
-10%{opacity:1}
-25%{transform:translate(45px,-55px)}
-50%{transform:translate(145px,-55px)}
-75%{transform:translate(245px,-55px)}
-90%{transform:translate(285px,-15px);opacity:1}
-100%{transform:translate(285px,-5px);opacity:0}
-}
-#oxygen-virtual-lab .jar-fill{height:0;transition:height 8s linear}
-#oxygen-virtual-lab.running .jar-fill{height:72%}
-#oxygen-virtual-lab textarea{width:100%;min-height:90px;padding:10px;border:1px solid #9bb5ca;border-radius:8px}
-#oxygen-virtual-lab .status{padding:10px;background:#e8f5e9;border-radius:8px;margin-top:10px}
-#oxygen-virtual-lab .step-note{background:#fff8dc;padding:12px;border-radius:9px}
-
-/* Real-time visual animation */
-#oxygen-virtual-lab .heat{
-  opacity:0;
-  transform-origin:center bottom;
-}
-#oxygen-virtual-lab.running .heat{
-  opacity:1;
-}
-#oxygen-virtual-lab .flame{
-  transform-origin:center bottom;
-  animation:flameMove .35s infinite alternate;
-}
-@keyframes flameMove{
-  from{transform:scaleY(.8) scaleX(.9);opacity:.75}
-  to{transform:scaleY(1.15) scaleX(1.08);opacity:1}
-}
-#oxygen-virtual-lab .oxy-crystal{
-  transition:fill 5s,opacity 5s;
-}
-#oxygen-virtual-lab.running .oxy-crystal{
-  fill:#78945c;
-}
-#oxygen-virtual-lab .oxygen-bubbles{
-  opacity:0;
-}
-#oxygen-virtual-lab.running .oxygen-bubbles{
-  opacity:1;
-}
-#oxygen-virtual-lab .gas-fill{
-  transition:height 8s linear;
-}
-</style>
-
-<h2>🧪 Virtual Laboratory: Preparation of Oxygen</h2>
-<p style="text-align:center">Thermal decomposition of Potassium Permanganate (KMnO₄)</p>
-
-<div class="oxy-card">
-<h3>1. Select the virtual materials</h3>
-<p>Choose all four items to prepare the digital experiment.</p>
-<label class="oxy-choice"><input type="checkbox" class="oxy-item"> Potassium permanganate (KMnO₄)</label>
-<label class="oxy-choice"><input type="checkbox" class="oxy-item"> Virtual heating apparatus</label>
-<label class="oxy-choice"><input type="checkbox" class="oxy-item"> Delivery tube</label>
-<label class="oxy-choice"><input type="checkbox" class="oxy-item"> Gas collection jar</label>
-<p id="oxy-count">Selected: 0 / 4</p>
-<button id="oxy-continue" disabled>Continue</button>
-</div>
-
-<div class="oxy-card">
-<h3>2. Virtual experimental setup</h3>
-<p>Observe the labelled apparatus in the simulation.</p>
-<div class="oxy-stage" id="oxy-stage">
-<svg viewBox="0 0 500 300" preserveAspectRatio="xMidYMid meet">
-<!-- Test tube -->
-<path class="glass" d="M55 65 L55 190 Q55 220 82 220 Q109 220 109 190 L109 65"/>
-<path class="liquid" d="M59 160 L105 160 L105 190 Q105 215 82 215 Q59 215 59 190 Z"/>
-<circle cx="82" cy="175" r="9" fill="#6c48a5"/>
-<circle cx="72" cy="190" r="5" fill="#6c48a5"/>
-<circle cx="91" cy="195" r="6" fill="#6c48a5"/>
-<text x="82" y="245" text-anchor="middle" font-size="12" fill="#26364a">Test tube</text>
-<!-- Delivery tube -->
-<path d="M82 65 L82 35 Q82 25 95 25 L390 25 Q410 25 410 45 L410 130" fill="none" stroke="#526c83" stroke-width="7" stroke-linejoin="round"/>
-<text x="235" y="16" text-anchor="middle" font-size="12" fill="#26364a">Delivery tube</text>
-<!-- Jar -->
-<path class="glass" d="M365 130 L365 250 L455 250 L455 130"/>
-<rect id="oxy-jar-water" x="369" y="247" width="82" height="0" class="liquid"/>
-<text x="410" y="275" text-anchor="middle" font-size="12" fill="#26364a">Gas jar</text>
-
-<!-- Virtual burner and moving flame -->
-<g class="heat">
-  <rect x="57" y="237" width="50" height="7" rx="3" fill="#566477"/>
-  <rect x="70" y="244" width="25" height="9" rx="3" fill="#566477"/>
-  <g class="flame">
-    <path d="M82 237 C55 220 85 203 79 187 C108 207 105 222 82 237Z"
-      fill="#ff8b22"/>
-    <path d="M82 235 C69 222 87 214 83 201 C100 219 94 229 82 235Z"
-      fill="#ffe45c"/>
-  </g>
-  <text x="82" y="268" text-anchor="middle" font-size="11" fill="#26364a">Burner</text>
-</g>
-
-<!-- Oxygen bubbles travelling through delivery tube -->
-<g class="oxygen-bubbles">
-  <circle cx="82" cy="175" r="5" fill="#fff" stroke="#168dcc" stroke-width="2">
-    <animateMotion dur="4s" repeatCount="indefinite"
-      path="M0 0 C0 -70 0 -130 15 -145 L300 -145 Q328 -145 328 -115 L328 -45"/>
-  </circle>
-  <circle cx="82" cy="175" r="5" fill="#fff" stroke="#168dcc" stroke-width="2">
-    <animateMotion dur="4s" begin="1s" repeatCount="indefinite"
-      path="M0 0 C0 -70 0 -130 15 -145 L300 -145 Q328 -145 328 -115 L328 -45"/>
-  </circle>
-  <circle cx="82" cy="175" r="5" fill="#fff" stroke="#168dcc" stroke-width="2">
-    <animateMotion dur="4s" begin="2s" repeatCount="indefinite"
-      path="M0 0 C0 -70 0 -130 15 -145 L300 -145 Q328 -145 328 -115 L328 -45"/>
-  </circle>
-  <circle cx="82" cy="175" r="5" fill="#fff" stroke="#168dcc" stroke-width="2">
-    <animateMotion dur="4s" begin="3s" repeatCount="indefinite"
-      path="M0 0 C0 -70 0 -130 15 -145 L300 -145 Q328 -145 328 -115 L328 -45"/>
-  </circle>
-</g>
-</svg>
-</div>
-<div class="step-note" id="oxy-status">Select all four virtual materials and press Continue.</div>
-<button id="oxy-run" disabled>▶ Run Simulation</button>
-<button id="oxy-reset">↻ Reset</button>
-</div>
-
-<div class="oxy-card">
-<h3>3. Observe the reaction</h3>
-<p id="oxy-explanation">The simulation is waiting to begin.</p>
-<div class="status" id="oxy-equation">Reaction equation will appear here.</div>
-</div>
-
-<div class="oxy-card">
-<h3>4. Record your observation</h3>
-<p>What changes did you observe in the virtual experiment?</p>
-<textarea id="oxy-observation" placeholder="Write your observation here..."></textarea>
-</div>
-
-<div class="oxy-card">
-<h3>5. Quick Quiz</h3>
-<p>Which gas is released during the thermal decomposition of potassium permanganate?</p>
-<label><input type="radio" name="oxy-quiz" value="a"> Hydrogen</label><br>
-<label><input type="radio" name="oxy-quiz" value="b"> Oxygen</label><br>
-<label><input type="radio" name="oxy-quiz" value="c"> Nitrogen</label><br>
-<button id="oxy-check">Check Answer</button>
-<p id="oxy-feedback"></p>
-</div>
-<p style="font-size:12px;text-align:center">Educational digital model only. This simulation does not replace a teacher-supervised laboratory demonstration.</p>
-</section>
+<footer>
+<p>Virtual Chemistry Laboratory | Learning Through Exploration</p>
+<p>Digital educational model only. Not a substitute for supervised laboratory practice.</p>
+</footer>
 
 <script>
-(function(){
-const root=document.getElementById('oxygen-virtual-lab');
-if(!root || root.dataset.ready) return;
-root.dataset.ready='yes';
+const elements={
 
-const checks=[...root.querySelectorAll('.oxy-item')];
-const count=root.querySelector('#oxy-count');
-const next=root.querySelector('#oxy-continue');
-const run=root.querySelector('#oxy-run');
-const stage=root.querySelector('#oxy-stage');
-const status=root.querySelector('#oxy-status');
-const explanation=root.querySelector('#oxy-explanation');
-const equation=root.querySelector('#oxy-equation');
-const jar=root.querySelector('#oxy-jar-water');
+oxygen:{
+name:"Oxygen",
+symbol:"O₂",
+intro:"Oxygen is an important non-metal gas present in the atmosphere. It is essential for respiration and supports combustion.",
+properties:[
+"Colourless and odourless gas.",
+"Supports combustion.",
+"Essential for respiration.",
+"Slightly soluble in water."
+],
+preparation:"In this digital model, oxygen is represented as a gas produced by the thermal decomposition of potassium permanganate. Observe the virtual apparatus and the movement of gas bubbles.",
+equation:"2 KMnO₄ → K₂MnO₄ + MnO₂ + O₂",
+observation:"The digital model represents the formation of oxygen gas and its collection in a gas jar.",
+conclusion:"Oxygen can be obtained by the thermal decomposition of potassium permanganate.",
+visual:"oxygen",
+questions:[
+["Which compound is represented in the oxygen preparation model?",["Potassium permanganate","Sodium chloride","Calcium carbonate"],0],
+["Which gas is represented as the product?",["Hydrogen","Oxygen","Nitrogen"],1],
+["Oxygen supports which process?",["Combustion","Rust prevention","Freezing"],0]
+]
+},
 
-checks.forEach(c=>c.addEventListener('change',()=>{
-const n=checks.filter(x=>x.checked).length;
-count.textContent='Selected: '+n+' / 4';
-next.disabled=n!==4;
-}));
+hydrogen:{
+name:"Hydrogen",
+symbol:"H₂",
+intro:"Hydrogen is the lightest chemical element. It is a colourless and odourless gas and is widely studied in chemistry.",
+properties:[
+"Colourless and odourless gas.",
+"Lightest chemical element.",
+"Highly combustible.",
+"Forms water when it reacts with oxygen."
+],
+preparation:"This conceptual virtual model introduces the formation and properties of hydrogen gas. It does not demonstrate a real gas-generation procedure or provide practical experimental instructions.",
+equation:"2 H₂ + O₂ → 2 H₂O",
+observation:"The digital particle model represents hydrogen molecules and their combination with oxygen to form water.",
+conclusion:"Hydrogen is a combustible non-metal gas that combines with oxygen to form water.",
+visual:"hydrogen",
+questions:[
+["What is the chemical formula of hydrogen gas?",["H","H₂","H₂O"],1],
+["Which is the lightest element?",["Oxygen","Chlorine","Hydrogen"],2],
+["What is formed when hydrogen reacts with oxygen?",["Water","Salt","Carbon dioxide"],0]
+]
+},
 
-next.addEventListener('click',()=>{
-status.textContent='All virtual materials selected. The digital apparatus is ready.';
-run.disabled=false;
-explanation.textContent='The virtual setup is ready. Press Run Simulation to observe the model.';
-});
+chlorine:{
+name:"Chlorine",
+symbol:"Cl₂",
+intro:"Chlorine is a non-metal belonging to the halogen family. It is an important element used in several industrial and water-treatment applications.",
+properties:[
+"Greenish-yellow gas.",
+"Has a characteristic pungent smell.",
+"Belongs to the halogen family.",
+"Can be harmful and toxic."
+],
+preparation:"This virtual section presents the concept of chlorine preparation and its chemical identity through a digital model only. Chlorine is toxic, so no practical preparation or handling procedure is demonstrated.",
+equation:"Cl₂ — Chlorine molecule",
+observation:"The digital model introduces chlorine as a diatomic molecule consisting of two chlorine atoms.",
+conclusion:"Chlorine is a reactive non-metal belonging to the halogen family.",
+visual:"chlorine",
+questions:[
+["Chlorine belongs to which family?",["Noble gases","Halogens","Alkali metals"],1],
+["What is the formula of chlorine gas?",["Cl","Cl₂","C₂"],1],
+["Chlorine is which type of substance?",["Toxic gas","Inert gas","Metal"],0]
+]
+}
+};
 
-run.addEventListener('click',()=>{
-  stage.classList.add('running');
+function showElement(key,button){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ const e=elements[key];
 
-  jar.setAttribute('y','130');
-  jar.setAttribute('height','115');
-  jar.setAttribute('fill','#c8edff');
+ let visual="";
 
-  run.disabled=true;
+ if(key==="oxygen"){
+ visual=`
+ <svg viewBox="0 0 440 260" role="img" aria-label="Conceptual oxygen preparation apparatus">
+ <rect x="35" y="25" width="65" height="155" rx="13" fill="#ffffff" stroke="#66533c" stroke-width="4"/>
+ <path d="M40 100 Q65 90 95 100 L95 170 Q65 185 40 170Z" fill="#8b55a5"/>
+ <text x="67" y="195" text-anchor="middle" font-size="12">Test tube</text>
+ <path d="M67 25 V15 H120 Q130 15 130 25 H365 V110" fill="none" stroke="#66533c" stroke-width="7" stroke-linecap="round"/>
+ <path d="M330 110 V220 H405 V110" fill="#c8e5ed" fill-opacity=".45" stroke="#66533c" stroke-width="4"/>
+ <text x="368" y="240" text-anchor="middle" font-size="12">Gas jar</text>
+ <g class="flame">
+ <path d="M48 215 Q35 185 65 170 Q58 195 80 200 Q88 175 95 190 Q108 220 72 225Z" fill="#f0a52e"/>
+ </g>
+ <text x="72" y="245" text-anchor="middle" font-size="12">Heat source</text>
+ <circle class="bubble" cx="365" cy="190" r="6"/>
+ <circle class="bubble b2" cx="385" cy="210" r="5"/>
+ <circle class="bubble b3" cx="355" cy="205" r="4"/>
+ </svg>
+ <p>Observe the conceptual movement of oxygen bubbles towards the gas jar.</p>
+ <button class="action" onclick="restartAnimation()">▶ Replay Animation</button>`;
+ }
 
-  status.textContent =
-    'Heating started! Observe the decomposition and oxygen gas formation.';
+ if(key==="hydrogen"){
+ visual=`
+ <svg viewBox="0 0 440 220">
+ <rect x="20" y="20" width="400" height="180" rx="15" fill="#e4f0e9" stroke="#668c72" stroke-width="2"/>
+ <g class="particle">
+ <circle cx="110" cy="90" r="23" fill="#91b9d7"/>
+ <circle cx="130" cy="90" r="23" fill="#91b9d7"/>
+ <circle cx="250" cy="130" r="23" fill="#91b9d7"/>
+ <circle cx="270" cy="130" r="23" fill="#91b9d7"/>
+ </g>
+ <text x="120" y="155" text-anchor="middle" font-size="14">H₂</text>
+ <text x="260" y="185" text-anchor="middle" font-size="14">Hydrogen molecules</text>
+ </svg>
+ <p>Explore the molecular representation of hydrogen.</p>`;
+ }
 
-  explanation.innerHTML =
-    '<b>Stage 1:</b> The burner provides heat to the virtual test tube.'+
-    '<br><b>Stage 2:</b> Potassium permanganate undergoes thermal decomposition.'+
-    '<br><b>Stage 3:</b> Oxygen bubbles travel through the delivery tube.'+
-    '<br><b>Stage 4:</b> Oxygen collects inside the gas jar.';
+ if(key==="chlorine"){
+ visual=`
+ <svg viewBox="0 0 440 220">
+ <rect x="20" y="20" width="400" height="180" rx="15" fill="#edf0d7" stroke="#8d9551" stroke-width="2"/>
+ <g class="particle">
+ <circle cx="160" cy="100" r="35" fill="#b5bd59"/>
+ <circle cx="215" cy="100" r="35" fill="#b5bd59"/>
+ </g>
+ <text x="187" y="165" text-anchor="middle" font-size="18">Cl₂</text>
+ <text x="187" y="185" text-anchor="middle" font-size="13">Chlorine molecule</text>
+ </svg>
+ <p>Explore the molecular representation of chlorine.</p>`;
+ }
 
-  equation.innerHTML =
-    '<b>2 KMnO₄ → K₂MnO₄ + MnO₂ + O₂</b>';
+ document.getElementById("content").innerHTML=`
+ <section class="panel">
+ <h2>${e.name} (${e.symbol})</h2>
+ <h3>1. Introduction</h3>
+ <p>${e.intro}</p>
+ </section>
 
-  const crystals=root.querySelectorAll('circle');
-  setTimeout(()=>{
-    crystals.forEach(c=>{
-      c.setAttribute('fill','#78945c');
-    });
-  },4000);
-});
-root.querySelector('#oxy-reset').addEventListener('click',()=>{
-checks.forEach(c=>c.checked=false);
-count.textContent='Selected: 0 / 4';
-next.disabled=true;
-run.disabled=true;
-stage.classList.remove('running');
-jar.setAttribute('height','0');
-jar.setAttribute('y','247');
-status.textContent='Select all four virtual materials and press Continue.';
-explanation.textContent='The simulation is waiting to begin.';
-equation.textContent='Reaction equation will appear here.';
-root.querySelector('#oxy-observation').value='';
-root.querySelectorAll('input[name="oxy-quiz"]').forEach(x=>x.checked=false);
-root.querySelector('#oxy-feedback').textContent='';
-});
+ <section class="panel">
+ <h3>2. Properties</h3>
+ <ul>${e.properties.map(p=>`<li>${p}</li>`).join("")}</ul>
+ </section>
 
-root.querySelector('#oxy-check').addEventListener('click',()=>{
-const answer=root.querySelector('input[name="oxy-quiz"]:checked');
-const feedback=root.querySelector('#oxy-feedback');
-if(!answer){feedback.textContent='Please select an answer.';return;}
-feedback.textContent=answer.value==='b'?'Correct! Oxygen is released.':'Not quite. Try again!';
-});
-})();
+ <section class="panel">
+ <h3>3. Laboratory Preparation – Virtual Model</h3>
+ <div class="info">${e.preparation}</div>
+ <div class="lab">${visual}</div>
+ </section>
+
+ <section class="panel">
+ <h3>4. Chemical Equation / Representation</h3>
+ <div class="equation">${e.equation}</div>
+ </section>
+
+ <section class="panel">
+ <h3>5. Observation</h3>
+ <p>${e.observation}</p>
+ <h3>6. Conclusion</h3>
+ <p>${e.conclusion}</p>
+ </section>
+
+ <section class="panel">
+ <h3>7. Check Your Understanding</h3>
+ <div id="quiz"></div>
+ <p id="feedback"></p>
+ </section>
+ `;
+
+ const quiz=document.getElementById("quiz");
+ e.questions.forEach((q,i)=>{
+ let div=document.createElement("div");
+ div.className="quiz-question";
+ let title=document.createElement("p");
+ title.innerHTML="<b>"+(i+1)+". "+q[0]+"</b>";
+ div.appendChild(title);
+ q[1].forEach((option,j)=>{
+ let btn=document.createElement("button");
+ btn.textContent=option;
+ btn.onclick=()=>{
+ if(j===q[2]){
+ document.getElementById("feedback").textContent="Correct! Well done.";
+ }else{
+ document.getElementById("feedback").textContent="Try again. Think carefully!";
+ }
+ };
+ div.appendChild(btn);
+ });
+ quiz.appendChild(div);
+ });
+}
+
+function restartAnimation(){
+ const bubble=document.querySelectorAll(".bubble");
+ bubble.forEach(b=>{
+ b.style.animation="none";
+ void b.offsetWidth;
+ b.style.animation="";
+ });
+}
+
+showElement("oxygen",document.querySelector("nav button"));
 </script>
-<script>
-(function(){
-const root=document.getElementById('oxygen-virtual-lab');
-if(!root)return;
-let picks=[];
-let stage=0;
-function showStep(n){
-root.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));
-const el=root.querySelector('#oxyStep'+n);
-if(el)el.classList.add('active');
-}
-window.oxyPick=function(btn,item){
-if(!picks.includes(item)){picks.push(item);btn.classList.add('selected');}
-root.querySelector('#oxyPicked').textContent='Selected materials: '+picks.join(', ');
-};
-window.oxyNext=function(){
-if(picks.length<4){root.querySelector('#oxySelectMsg').textContent='Select all four virtual materials first.';return;}
-showStep(2);
-};
-window.oxyStart=function(){
-const app=root.querySelector('#oxyApparatus');
-app.classList.add('running');
-root.querySelector('#oxyGas').style.height='85%';
-root.querySelector('#oxyRunMsg').textContent='Simulation running: gas bubbles are travelling through the delivery tube.';
-root.querySelector('#oxyProgress').style.width='100%';
-root.querySelector('#oxyStageText').textContent='The model shows oxygen formation during thermal decomposition. Bubbles represent the gas moving towards the collection jar.';
-showStep(3);
-setTimeout(()=>showStep(4),6500);
-setTimeout(()=>showStep(5),12000);
-};
-window.oxyReset=function(){
-root.querySelector('#oxyApparatus').classList.remove('running');
-root.querySelector('#oxyGas').style.height='0';
-root.querySelector('#oxyProgress').style.width='0';
-root.querySelector('#oxyRunMsg').textContent='The simulation is ready.';
-root.querySelector('#oxyStageText').textContent='The simulation will explain the reaction stage by stage.';
-showStep(2);
-};
-window.oxySaveNotes=function(){
-root.querySelector('#oxySaved').textContent=
-root.querySelector('#oxyNotes').value.trim()?'Observation saved in this session.':'Write an observation first.';
-};
-window.oxyAnswer=function(correct){
-root.querySelector('#oxyFeedback').textContent=correct?'Correct! Oxygen gas is released.':'Try again. Look at the reaction equation.';
-};
-})();
-</script>
-<style>
-.oxy-btn {
-  background:#315b43;
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  cursor:pointer;
-  margin:4px;
-}
-.oxy-btn:active { opacity:.75; }
-</style>
+</body>
+</html>
 
-<script>
-let oxygenMaterials = [];
+ 
 
-function oxygenSelect(item) {
-  if (!oxygenMaterials.includes(item)) oxygenMaterials.push(item);
-  document.getElementById("oxygen-selected").textContent =
-    "Selected: " + oxygenMaterials.join(", ");
-}
-
-function runOxygenSimulation() {
-  document.getElementById("oxygen-status").textContent =
-    "🫧 Simulation running... Oxygen gas is being formed!";
-  document.getElementById("oxygen-result").style.display = "block";
-}
-
-function resetOxygenSimulation() {
-  oxygenMaterials = [];
-  document.getElementById("oxygen-selected").textContent =
-    "Selected materials will appear here.";
-  document.getElementById("oxygen-status").textContent =
-    "The virtual experiment is ready.";
-  document.getElementById("oxygen-result").style.display = "none";
-  document.getElementById("oxygen-answer").textContent = "";
-}
-
-function oxygenAnswer(answer) {
-  document.getElementById("oxygen-answer").textContent =
-    answer === "Oxygen" ? "Correct! Oxygen is released. ✓" :
-    "Try again! Review the chemical equation.";
-}
-</script>
-</body></html>
